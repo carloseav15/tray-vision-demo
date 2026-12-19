@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Status colors mean the same thing in the boxes, the checklist and the question. */
+@theme {
+  --color-canvas: #020617;
+  --color-surface: #0f172a;
+  --color-line: #334155;
+  --color-ink: #f8fafc;
+  --color-muted: #a3b1c6;
+  --color-present: #34d399;
+  --color-review: #fbbf24;
+  --color-missing: #fb7185;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .button {
+    min-height: 2.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    padding: 0 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .button:hover {
+    background: #1e293b;
+  }
+  .button-primary {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-canvas);
+    font-weight: 600;
+  }
+  .button-primary:hover {
+    background: #cbd5e1;
+  }
+}
